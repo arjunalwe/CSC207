@@ -4,56 +4,64 @@ skinparam classAttributeIconSize 0
 hide empty members
 
 interface Borrowable {
-    + borrow(member : Member) : void
-    + getLoanPeriodDays() : int
+  + borrow(member : Member) : void
+  + getLoanPeriodWeeks() : int
 }
 
 abstract class Item {
-    # title : String
-    # catalogueNumber : String
-    # onLoan : boolean
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
 }
 
 class Book {
-    + borrow(member : Member) : void
-    + getLoanPeriodDays() : int
+  + borrow(member : Member) : void
+  + getLoanPeriodWeeks() : int
 }
 
 class DVD {
-    + borrow(member : Member) : void
-    + getLoanPeriodDays() : int
+  + borrow(member : Member) : void
+  + getLoanPeriodWeeks() : int
 }
 
 class ReferenceItem {
 }
 
 abstract class User {
-    # memberNumber : String
-    + logIn() : void
+  # memberNumber : String
+  + logIn() : void
 }
 
 class Member {
-    - lateFee : double
-    + borrowItem(item : Borrowable) : void
-    + placeHold(item : Item) : void
+  - lateFee : double
+  + borrowItem(item : Borrowable) : void
+  + placeHold(item : Item) : void
 }
 
 class Librarian {
-    + addItem(library : Library, item : Item) : void
-    + waiveLateFee(member : Member) : void
+  + addItem(library : Library, item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Hold {
+  - member : Member
+  - item : Item
 }
 
 class Library {
-    - catalogue : List<Item>
-    + addItem(item : Item) : void
+  - catalogue : List<Item>
+  + addItem(item : Item) : void
 }
 
-Book --|> Item
-DVD --|> Item
-ReferenceItem --|> Item
-Book ..|> Borrowable
-DVD ..|> Borrowable
-Member --|> User
-Librarian --|> User
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+Borrowable <|.. Book
+Borrowable <|.. DVD
+User <|-- Member
+User <|-- Librarian
 Library o--> "*" Item
+Hold --> "1" Member
+Hold --> "1" Item
 @enduml
