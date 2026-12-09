@@ -4,25 +4,26 @@ skinparam classAttributeIconSize 0
 hide empty members
 
 interface Chargeable {
-    + charge() : void
+  + charge() : void
 }
 
 abstract class Vehicle {
-    # make : String
-    + {abstract} maxSpeed() : int
+  # make : String
+  + {abstract} maxSpeed() : int
 }
 
 class Car {
-    + maxSpeed() : int
+  + maxSpeed() : int
 }
 
 class ElectricCar {
-    - batteryLevel : int
-    + maxSpeed() : int
-    + charge() : void
+  - batteryLevel : int
+  + maxSpeed() : int
+  + charge() : void
 }
 
-Car --|> Vehicle
-ElectricCar --|> Car
-ElectricCar ..|> Chargeable
+Vehicle <|-- Car
+Car <|-- ElectricCar
+Chargeable <|.. ElectricCar
+
 @enduml
